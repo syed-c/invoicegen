@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useEffect, useCallback } from "react";
+import { useState, useRef, useEffect, useCallback, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
   X, ChevronRight, ChevronLeft, Check, Download, 
@@ -8,15 +8,6 @@ import {
   Plus, Trash2, Eye, Sparkles, Briefcase, Camera, TrendingUp
 } from "lucide-react";
 import { Button } from "@/components/ui";
-
-let html2pdf: any = null;
-
-const getHtml2Pdf = () => {
-  if (typeof window === "undefined") return null;
-  if (!html2pdf) {
-    html2pdf = require("html2pdf.js");
-  }
-  return html2pdf;
 
 export type InvoiceType = "freelancer" | "agency" | "business" | "consultant" | "creator";
 
@@ -194,11 +185,7 @@ export function InvoiceForm({ isOpen, onClose }: InvoiceFormProps) {
     setIsGenerating(true);
     
     try {
-      const html2pdfLib = getHtml2Pdf();
-      if (!html2pdfLib) {
-        console.error("PDF library not available");
-        return;
-      }
+      const html2pdfLib = (await import("html2pdf.js")).default;
       
       const element = invoiceRef.current;
       const invoiceNum = data.invoiceDetails.invoiceNumber || "invoice";

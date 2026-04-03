@@ -1,6 +1,6 @@
 "use client";
 
-import { ReactNode, useEffect } from "react";
+import { ReactNode, useEffect, useState } from "react";
 import { CustomCursor } from "@/components/custom-cursor";
 
 interface LayoutClientProps {
@@ -8,8 +8,15 @@ interface LayoutClientProps {
 }
 
 export function LayoutClient({ children }: LayoutClientProps) {
+  const [mounted, setMounted] = useState(false);
+
   useEffect(() => {
-    // Import Lenis for smooth scrolling
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (!mounted) return;
+
     const initLenis = async () => {
       const Lenis = (await import("lenis")).default;
       
@@ -30,11 +37,11 @@ export function LayoutClient({ children }: LayoutClientProps) {
     };
 
     initLenis();
-  }, []);
+  }, [mounted]);
 
   return (
     <>
-      <CustomCursor />
+      {mounted && <CustomCursor />}
       {children}
     </>
   );

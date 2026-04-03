@@ -3,10 +3,17 @@
 import { useEffect, useState } from "react";
 
 export function CustomCursor() {
+  const [mounted, setMounted] = useState(false);
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const [isHovering, setIsHovering] = useState(false);
 
   useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (!mounted) return;
+
     const dot = document.querySelector(".cursor-dot") as HTMLDivElement;
     const outline = document.querySelector(".cursor-outline") as HTMLDivElement;
 
@@ -48,7 +55,9 @@ export function CustomCursor() {
       window.removeEventListener("mousemove", moveCursor);
       window.removeEventListener("mouseover", handleMouseOver);
     };
-  }, []);
+  }, [mounted]);
+
+  if (!mounted) return null;
 
   return (
     <>

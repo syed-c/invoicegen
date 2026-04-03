@@ -5,10 +5,18 @@ import { motion, AnimatePresence } from "framer-motion";
 import { 
   X, ChevronRight, ChevronLeft, Check, Download, 
   Palette, User, Building2, Users, FileText,
-  Plus, Trash2, Eye, Sparkles, Briefcase, Camera, Mic, TrendingUp
+  Plus, Trash2, Eye, Sparkles, Briefcase, Camera, TrendingUp
 } from "lucide-react";
 import { Button } from "@/components/ui";
-import html2pdf from "html2pdf.js";
+
+let html2pdf: any = null;
+
+const getHtml2Pdf = () => {
+  if (typeof window === "undefined") return null;
+  if (!html2pdf) {
+    html2pdf = require("html2pdf.js");
+  }
+  return html2pdf;
 
 export type InvoiceType = "freelancer" | "agency" | "business" | "consultant" | "creator";
 
@@ -186,6 +194,12 @@ export function InvoiceForm({ isOpen, onClose }: InvoiceFormProps) {
     setIsGenerating(true);
     
     try {
+      const html2pdfLib = getHtml2Pdf();
+      if (!html2pdfLib) {
+        console.error("PDF library not available");
+        return;
+      }
+      
       const element = invoiceRef.current;
       const invoiceNum = data.invoiceDetails.invoiceNumber || "invoice";
       
@@ -197,7 +211,7 @@ export function InvoiceForm({ isOpen, onClose }: InvoiceFormProps) {
         jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
       };
 
-      await html2pdf().set(opt).from(element).save();
+      await html2pdfLib().set(opt).from(element).save();
     } catch (error) {
       console.error("PDF generation failed:", error);
     } finally {

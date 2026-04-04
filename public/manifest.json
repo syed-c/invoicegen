@@ -1,0 +1,41 @@
+{
+  "name": "InvoiceGen",
+  "short_name": "InvoiceGen",
+  "description": "Free Invoice Generator - Create professional invoices in 60 seconds. No signup required.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAFAF9",
+  "theme_color": "#0A0A0A",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "categories": ["business", "productivity"],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Create Invoice",
+      "url": "/?action=create",
+      "description": "Create a new invoice"
+    },
+    {
+      "name": "Quote Generator",
+      "url": "/quote-generator",
+      "description": "Create a quote"
+    },
+    {
+      "name": "Receipt Generator",
+      "url": "/receipt-generator",
+      "description": "Create a receipt"
+    }
+  ]
+}

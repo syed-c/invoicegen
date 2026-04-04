@@ -1,4 +1,31 @@
+# InvoiceGen Robots.txt - Optimized for SEO
+# https://invoicegen.app
+
 User-agent: *
 Allow: /
+Allow: /freelancer-invoice-generator
+Allow: /agency-invoice-generator
+Allow: /business-invoice-generator
+Allow: /consultant-invoice-generator
+Allow: /creator-invoice-generator
+Allow: /ecommerce-invoice-generator
+Allow: /construction-invoice-generator
+Allow: /healthcare-invoice-generator
+Allow: /education-invoice-generator
+Allow: /nonprofit-invoice-generator
+Allow: /photography-invoice-generator
+Allow: /web-development-invoice-generator
+Allow: /legal-invoice-generator
+Allow: /real-estate-invoice-generator
+Allow: /quote-generator
+Allow: /receipt-generator
+Allow: /estimate-generator
 
-Sitemap: https://invoicegen.in/sitemap.xml
+# Crawl-delay for politeness (optional)
+Crawl-delay: 1
+
+# Sitemap location
+Sitemap: https://invoicegen.app/sitemap.xml
+
+# Host directive (for Google)
+Host: https://invoicegen.app

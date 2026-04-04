@@ -30,7 +30,7 @@ export default function Home() {
     { title: "60 seconds", desc: "From opening the page to sending your invoice. That's it." },
     { title: "No account", desc: "No signup, no email, no friction. Just create and download." },
     { title: "Professional", desc: "Clean templates that make clients take you seriously." },
-    { title: "GST ready", desc: "Indian invoice fields built in. GST, HSN, all there." },
+    { title: "Global ready", desc: "Accept payments from clients anywhere in the world." },
   ];
 
   const stats = [
@@ -41,42 +41,42 @@ export default function Home() {
   ];
 
   const steps = [
-    { step: "01", title: "Enter your business details", desc: "Add your business name, address, and GST number (if applicable)." },
+    { step: "01", title: "Enter your business details", desc: "Add your business name, address, and payment details." },
     { step: "02", title: "Add your client's information", desc: "Include your client's name, company, and email address." },
     { step: "03", title: "List services or products", desc: "Add line items - description, quantity, and rate." },
     { step: "04", title: "Download and send", desc: "One click to download your invoice as PDF. Send it instantly." },
   ];
 
   const testimonials = [
-    { name: "Priya Sharma", role: "Freelance Designer, Mumbai", text: "First invoice I sent? Client paid the same day.", result: "Got paid in 4 hours" },
-    { name: "Rahul Mehta", role: "Small Business Owner, Delhi", text: "Spent 20 minutes in Word. This tool: 45 seconds.", result: "Saved 19 min per invoice" },
-    { name: "Ananya Patel", role: "Content Writer", text: "Sent my first invoice during a coffee break.", result: "First invoice in 45 sec" },
+    { name: "Sarah Mitchell", role: "Freelance Designer, NYC", text: "First invoice I sent? Client paid the same day.", result: "Got paid in 4 hours" },
+    { name: "James Chen", role: "Small Business Owner", text: "Spent 20 minutes in Word. This tool: 45 seconds.", result: "Saved 19 min per invoice" },
+    { name: "Emily Rodriguez", role: "Content Writer", text: "Sent my first invoice during a coffee break.", result: "First invoice in 45 sec" },
   ];
 
   const faqs = [
     { 
       q: "Is this invoice generator really free?", 
-      a: "Yes! You can create and download invoices completely free with our invoice generator. There are no hidden charges - generate unlimited invoices without any payment."
+      a: "Yes! You can create and download invoices, quotes, receipts, and estimates completely free. There are no hidden charges - generate unlimited documents without any payment."
     },
     { 
       q: "Do I need to create an account to use this invoice generator?", 
-      a: "No account needed. Our free invoice generator works without signup - just open the tool, fill in your details, and download your invoice instantly."
+      a: "No account needed. Our free invoice generator works without signup - just open the tool, fill in your details, and download your document instantly."
     },
     { 
-      q: "Can I create GST invoices with this generator?", 
-      a: "Absolutely! Our invoice generator supports GST-enabled invoices for India. Add your GST number, HSN codes, and tax details."
+      q: "Can I download invoices as PDF?", 
+      a: "Absolutely! All invoices, quotes, receipts, and estimates can be downloaded instantly as professional PDF documents ready to send to clients."
     },
     { 
       q: "How do I create an invoice online?", 
-      a: "Creating an invoice online is simple: enter your business details, add client's information, list services with prices, add taxes, download as PDF and send to your client."
+      a: "Creating an invoice online is simple: enter your business details, add client's information, list services with prices, add any taxes, download as PDF and send to your client."
     },
     { 
-      q: "Is this invoice generator suitable for freelancers?", 
-      a: "Yes! This is a perfect invoice generator for freelancers. Create professional invoices quickly without any accounting knowledge."
+      q: "Is this invoice generator suitable for freelancers and businesses?", 
+      a: "Yes! This is a perfect invoice generator for freelancers, small businesses, agencies, consultants, and professionals across all industries worldwide."
     },
     { 
       q: "Where is my data stored? Is it secure?", 
-      a: "Your data stays in your browser only. We don't store any of your information on our servers. Complete privacy."
+      a: "Your data stays in your browser only. We don't store any of your information on our servers. Complete privacy - everything is processed locally."
     },
   ];
 

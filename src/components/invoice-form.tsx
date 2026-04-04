@@ -32,6 +32,16 @@ export const invoiceThemes: InvoiceTheme[] = [
   { id: "amber", name: "Amber Luxe", primary: "#b45309", secondary: "#d97706", accent: "#fbbf24", background: "#fffbeb", textColor: "#78350f" },
   { id: "minimal", name: "Minimal White", primary: "#000000", secondary: "#333333", accent: "#999999", background: "#ffffff", textColor: "#111111" },
   { id: "studio", name: "Studio Gray", primary: "#18181b", secondary: "#27272a", accent: "#71717a", background: "#fafafa", textColor: "#09090b" },
+  { id: "dark", name: "Dark Mode", primary: "#ffffff", secondary: "#a1a1aa", accent: "#a1a1aa", background: "#18181b", textColor: "#fafafa" },
+  { id: "royal", name: "Royal Blue", primary: "#1e3a8a", secondary: "#3b82f6", accent: "#60a5fa", background: "#eff6ff", textColor: "#1e3a8a" },
+  { id: "forest", name: "Forest Green", primary: "#14532d", secondary: "#22c55e", accent: "#4ade80", background: "#f0fdf4", textColor: "#14532d" },
+  { id: "crimson", name: "Crimson Red", primary: "#7f1d1d", secondary: "#dc2626", accent: "#f87171", background: "#fef2f2", textColor: "#7f1d1d" },
+  { id: "purple", name: "Purple Night", primary: "#581c87", secondary: "#9333ea", accent: "#c084fc", background: "#faf5ff", textColor: "#581c87" },
+  { id: "gold", name: "Gold Premium", primary: "#78350f", secondary: "#d97706", accent: "#fbbf24", background: "#fffbeb", textColor: "#78350f" },
+  { id: "teal", name: "Teal Ocean", primary: "#134e4a", secondary: "#14b8a6", accent: "#5eead4", background: "#f0fdfa", textColor: "#134e4a" },
+  { id: "navy", name: "Navy Blue", primary: "#1e293b", secondary: "#3b82f6", accent: "#60a5fa", background: "#f8fafc", textColor: "#1e3a8a" },
+  { id: "coral", name: "Coral Sunset", primary: "#9a3412", secondary: "#f97316", accent: "#fb923c", background: "#fff7ed", textColor: "#9a3412" },
+  { id: "monochrome", name: "Monochrome", primary: "#262626", secondary: "#525252", accent: "#a3a3a3", background: "#f5f5f5", textColor: "#262626" },
 ];
 
 export interface InvoiceData {
@@ -243,25 +253,25 @@ export function InvoiceForm({ isOpen, onClose }: InvoiceFormProps) {
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            className="relative w-full max-w-5xl max-h-[92vh] bg-card border border-border rounded-2xl shadow-2xl overflow-hidden flex flex-col"
+            className="relative w-full h-full md:h-auto md:max-h-[92vh] md:max-w-5xl bg-card border border-border md:rounded-2xl shadow-2xl overflow-hidden flex flex-col"
           >
-            <div className="flex items-center justify-between p-5 border-b border-border bg-muted/20">
+            <div className="flex items-center justify-between px-4 py-3 md:p-5 border-b border-border bg-muted/20">
               <div>
-                <h2 className="text-xl font-bold flex items-center gap-2">
-                  <Sparkles className="w-5 h-5 text-cta" />
+                <h2 className="text-lg md:text-xl font-bold flex items-center gap-2">
+                  <Sparkles className="w-4 h-4 md:w-5 h-5 text-cta" />
                   Create Invoice
                 </h2>
-                <p className="text-sm text-muted-foreground">Step {step} of {totalSteps}</p>
+                <p className="text-xs md:text-sm text-muted-foreground">Step {step} of {totalSteps}</p>
               </div>
               <button
                 onClick={onClose}
-                className="p-2.5 hover:bg-muted rounded-xl transition-all"
+                className="p-2 md:p-2.5 hover:bg-muted rounded-xl transition-all"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4 md:w-5 md:h-5" />
               </button>
             </div>
 
-            <div className="flex items-center gap-1 p-4 border-b border-border bg-muted/10 overflow-x-auto">
+            <div className="hidden md:flex items-center gap-1 p-4 border-b border-border bg-muted/10 overflow-x-auto">
               {steps.map((s, i) => (
                 <button
                   key={s.num}
@@ -281,27 +291,44 @@ export function InvoiceForm({ isOpen, onClose }: InvoiceFormProps) {
               ))}
             </div>
 
-            <div className="flex-1 overflow-y-auto p-6">
+            {/* Mobile step indicator */}
+            <div className="md:hidden flex items-center justify-center gap-2 px-4 py-2 border-b border-border bg-muted/10">
+              {steps.map((s) => (
+                <div
+                  key={s.num}
+                  className={`h-1.5 rounded-full transition-all ${
+                    step === s.num ? "bg-cta w-6" : step > s.num ? "bg-cta/50 w-3" : "bg-muted w-3"
+                  }`}
+                />
+              ))}
+            </div>
+
+            <div className="flex-1 overflow-y-auto p-4 md:p-6">
               {step === 1 && (
-                <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="space-y-5">
-                  <div className="text-center mb-6">
-                    <h3 className="text-2xl font-bold mb-2">What type of invoice?</h3>
-                    <p className="text-muted-foreground">Choose the best fit for your business</p>
+                <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="space-y-4 md:space-y-5">
+                  <div className="text-center mb-4 md:mb-6">
+                    <h3 className="text-lg md:text-2xl font-bold mb-2">What type of invoice?</h3>
+                    <p className="text-sm text-muted-foreground">Choose the best fit</p>
                   </div>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 md:gap-3">
                     {(Object.entries(typeConfig) as [InvoiceType, typeof typeConfig[InvoiceType]][]).map(([id, config]) => (
                       <button
                         key={id}
-                        onClick={() => updateData("type", id)}
-                        className={`p-5 rounded-xl border-2 text-left transition-all ${
+                        type="button"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          const newData = { ...data, type: id };
+                          setData(newData);
+                        }}
+                        className={`p-3 md:p-5 rounded-xl border-2 text-left transition-all ${
                           data.type === id
                             ? "border-cta bg-cta/5"
                             : "border-border hover:border-cta/50"
                         }`}
                       >
-                        <config.icon className={`w-7 h-7 mb-2 ${data.type === id ? "text-cta" : "text-muted-foreground"}`} />
-                        <p className="font-semibold">{config.label}</p>
-                        <p className="text-xs text-muted-foreground mt-1">{config.desc}</p>
+                        <config.icon className={`w-6 h-6 md:w-7 md:h-7 mb-1 md:mb-2 ${data.type === id ? "text-cta" : "text-muted-foreground"}`} />
+                        <p className="font-semibold text-sm md:text-base">{config.label}</p>
+                        <p className="text-xs text-muted-foreground mt-0.5 hidden sm:block">{config.desc}</p>
                       </button>
                     ))}
                   </div>
@@ -309,28 +336,34 @@ export function InvoiceForm({ isOpen, onClose }: InvoiceFormProps) {
               )}
 
               {step === 2 && (
-                <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="space-y-5">
-                  <div className="text-center mb-6">
-                    <h3 className="text-2xl font-bold mb-2">Pick your style</h3>
-                    <p className="text-muted-foreground">Colors that match your brand</p>
+                <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="space-y-4 md:space-y-5">
+                  <div className="text-center mb-4 md:mb-6">
+                    <h3 className="text-lg md:text-2xl font-bold mb-2">Pick your style</h3>
+                    <p className="text-sm text-muted-foreground">Colors that match your brand</p>
                   </div>
-                  <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                  <div className="grid grid-cols-3 sm:grid-cols-5 gap-2 md:gap-3">
                     {invoiceThemes.map((theme) => (
                       <button
                         key={theme.id}
-                        onClick={() => updateData("theme", theme)}
-                        className={`p-3 rounded-xl border-2 transition-all ${
-                          data.theme.id === theme.id
-                            ? "border-cta"
+                        type="button"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          const newData = { ...data, theme: { ...theme } };
+                          console.log("Setting theme, new data:", newData.theme?.id);
+                          setData(newData);
+                        }}
+                        className={`p-2 md:p-3 rounded-xl border-2 transition-all ${
+                          data.theme?.id === theme.id
+                            ? "border-cta bg-cta/10"
                             : "border-border hover:border-cta/50"
                         }`}
                       >
-                        <div className="rounded-lg h-14 mb-2 flex items-end justify-center gap-1 p-2" style={{ backgroundColor: theme.background }}>
-                          <div className="w-5 h-5 rounded-full" style={{ backgroundColor: theme.primary }} />
-                          <div className="w-5 h-5 rounded-full" style={{ backgroundColor: theme.secondary }} />
-                          <div className="w-5 h-5 rounded-full" style={{ backgroundColor: theme.accent }} />
+                        <div className="rounded-lg h-10 md:h-14 mb-1 md:mb-2 flex items-end justify-center gap-1 p-1 md:p-2" style={{ backgroundColor: theme.background }}>
+                          <div className="w-3 h-3 md:w-5 md:h-5 rounded-full" style={{ backgroundColor: theme.primary }} />
+                          <div className="w-3 h-3 md:w-5 md:h-5 rounded-full" style={{ backgroundColor: theme.secondary }} />
+                          <div className="w-3 h-3 md:w-5 md:h-5 rounded-full" style={{ backgroundColor: theme.accent }} />
                         </div>
-                        <p className="text-xs font-medium">{theme.name}</p>
+                        <p className="text-xs font-medium truncate">{theme.name}</p>
                       </button>
                     ))}
                   </div>
@@ -338,19 +371,19 @@ export function InvoiceForm({ isOpen, onClose }: InvoiceFormProps) {
               )}
 
               {step === 3 && (
-                <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="space-y-5">
-                  <div className="text-center mb-6">
-                    <h3 className="text-2xl font-bold mb-2">Your details</h3>
-                    <p className="text-muted-foreground">Information that appears on your invoice</p>
+                <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="space-y-4 md:space-y-5">
+                  <div className="text-center mb-4 md:mb-6">
+                    <h3 className="text-lg md:text-2xl font-bold mb-2">Your details</h3>
+                    <p className="text-sm text-muted-foreground">Information on your invoice</p>
                   </div>
-                  <div className="grid sm:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4">
                     <div className="sm:col-span-2">
                       <label className="text-sm font-medium mb-1.5 block">Name / Business Name *</label>
                       <input
                         type="text"
                         value={data.userInfo.name}
                         onChange={(e) => updateData("userInfo.name", e.target.value)}
-                        className="w-full px-4 py-3 rounded-xl border border-border bg-background focus:border-cta focus:ring-1 focus:ring-cta focus:outline-none transition-all"
+                        className="w-full px-3 md:px-4 py-2.5 md:py-3 rounded-xl border border-border bg-background focus:border-cta focus:ring-1 focus:ring-cta focus:outline-none transition-all text-base"
                         placeholder="Your Name or Business"
                       />
                     </div>
@@ -360,7 +393,7 @@ export function InvoiceForm({ isOpen, onClose }: InvoiceFormProps) {
                         type="email"
                         value={data.userInfo.email}
                         onChange={(e) => updateData("userInfo.email", e.target.value)}
-                        className="w-full px-4 py-3 rounded-xl border border-border bg-background focus:border-cta focus:ring-1 focus:ring-cta focus:outline-none transition-all"
+                        className="w-full px-3 md:px-4 py-2.5 md:py-3 rounded-xl border border-border bg-background focus:border-cta focus:ring-1 focus:ring-cta focus:outline-none transition-all text-base"
                         placeholder="your@email.com"
                       />
                     </div>
@@ -370,7 +403,7 @@ export function InvoiceForm({ isOpen, onClose }: InvoiceFormProps) {
                         type="tel"
                         value={data.userInfo.phone}
                         onChange={(e) => updateData("userInfo.phone", e.target.value)}
-                        className="w-full px-4 py-3 rounded-xl border border-border bg-background focus:border-cta focus:ring-1 focus:ring-cta focus:outline-none transition-all"
+                        className="w-full px-3 md:px-4 py-2.5 md:py-3 rounded-xl border border-border bg-background focus:border-cta focus:ring-1 focus:ring-cta focus:outline-none transition-all text-base"
                         placeholder="+91 98765 43210"
                       />
                     </div>
@@ -380,7 +413,7 @@ export function InvoiceForm({ isOpen, onClose }: InvoiceFormProps) {
                         type="text"
                         value={data.userInfo.address}
                         onChange={(e) => updateData("userInfo.address", e.target.value)}
-                        className="w-full px-4 py-3 rounded-xl border border-border bg-background focus:border-cta focus:ring-1 focus:ring-cta focus:outline-none transition-all"
+                        className="w-full px-3 md:px-4 py-2.5 md:py-3 rounded-xl border border-border bg-background focus:border-cta focus:ring-1 focus:ring-cta focus:outline-none transition-all text-base"
                         placeholder="Street address"
                       />
                     </div>
@@ -390,7 +423,7 @@ export function InvoiceForm({ isOpen, onClose }: InvoiceFormProps) {
                         type="text"
                         value={data.userInfo.city}
                         onChange={(e) => updateData("userInfo.city", e.target.value)}
-                        className="w-full px-4 py-3 rounded-xl border border-border bg-background focus:border-cta focus:ring-1 focus:ring-cta focus:outline-none transition-all"
+                        className="w-full px-3 md:px-4 py-2.5 md:py-3 rounded-xl border border-border bg-background focus:border-cta focus:ring-1 focus:ring-cta focus:outline-none transition-all text-base"
                         placeholder="Mumbai"
                       />
                     </div>
@@ -400,7 +433,7 @@ export function InvoiceForm({ isOpen, onClose }: InvoiceFormProps) {
                         type="text"
                         value={data.userInfo.state}
                         onChange={(e) => updateData("userInfo.state", e.target.value)}
-                        className="w-full px-4 py-3 rounded-xl border border-border bg-background focus:border-cta focus:ring-1 focus:ring-cta focus:outline-none transition-all"
+                        className="w-full px-3 md:px-4 py-2.5 md:py-3 rounded-xl border border-border bg-background focus:border-cta focus:ring-1 focus:ring-cta focus:outline-none transition-all text-base"
                         placeholder="Maharashtra"
                       />
                     </div>
@@ -410,7 +443,7 @@ export function InvoiceForm({ isOpen, onClose }: InvoiceFormProps) {
                         type="text"
                         value={data.userInfo.gstin}
                         onChange={(e) => updateData("userInfo.gstin", e.target.value)}
-                        className="w-full px-4 py-3 rounded-xl border border-border bg-background focus:border-cta focus:ring-1 focus:ring-cta focus:outline-none transition-all"
+                        className="w-full px-3 md:px-4 py-2.5 md:py-3 rounded-xl border border-border bg-background focus:border-cta focus:ring-1 focus:ring-cta focus:outline-none transition-all text-base"
                         placeholder="27AABCU9603R1ZM"
                       />
                     </div>
@@ -420,25 +453,25 @@ export function InvoiceForm({ isOpen, onClose }: InvoiceFormProps) {
                         type="number"
                         value={data.taxRate}
                         onChange={(e) => updateData("taxRate", parseFloat(e.target.value) || 0)}
-                        className="w-full px-4 py-3 rounded-xl border border-border bg-background focus:border-cta focus:ring-1 focus:ring-cta focus:outline-none transition-all"
+                        className="w-full px-3 md:px-4 py-2.5 md:py-3 rounded-xl border border-border bg-background focus:border-cta focus:ring-1 focus:ring-cta focus:outline-none transition-all text-base"
                         placeholder="0"
                       />
                     </div>
                   </div>
                   
-                  <div className="border-t border-border pt-5 mt-5">
-                    <h4 className="font-semibold mb-4 flex items-center gap-2">
+                  <div className="border-t border-border pt-4 md:pt-5 mt-4 md:mt-5">
+                    <h4 className="font-semibold mb-3 md:mb-4 flex items-center gap-2 text-sm md:text-base">
                       <Building2 className="w-4 h-4" />
                       Bank Details (Optional)
                     </h4>
-                    <div className="grid sm:grid-cols-3 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 md:gap-4">
                       <div>
                         <label className="text-sm font-medium mb-1.5 block">Bank Name</label>
                         <input
                           type="text"
                           value={data.userInfo.bankName}
                           onChange={(e) => updateData("userInfo.bankName", e.target.value)}
-                          className="w-full px-4 py-3 rounded-xl border border-border bg-background focus:border-cta focus:ring-1 focus:ring-cta focus:outline-none transition-all"
+                          className="w-full px-3 md:px-4 py-2.5 md:py-3 rounded-xl border border-border bg-background focus:border-cta focus:ring-1 focus:ring-cta focus:outline-none transition-all text-base"
                           placeholder="HDFC Bank"
                         />
                       </div>
@@ -448,7 +481,7 @@ export function InvoiceForm({ isOpen, onClose }: InvoiceFormProps) {
                           type="text"
                           value={data.userInfo.accountNumber}
                           onChange={(e) => updateData("userInfo.accountNumber", e.target.value)}
-                          className="w-full px-4 py-3 rounded-xl border border-border bg-background focus:border-cta focus:ring-1 focus:ring-cta focus:outline-none transition-all"
+                          className="w-full px-3 md:px-4 py-2.5 md:py-3 rounded-xl border border-border bg-background focus:border-cta focus:ring-1 focus:ring-cta focus:outline-none transition-all text-base"
                           placeholder="1234567890"
                         />
                       </div>
@@ -458,7 +491,7 @@ export function InvoiceForm({ isOpen, onClose }: InvoiceFormProps) {
                           type="text"
                           value={data.userInfo.ifscCode}
                           onChange={(e) => updateData("userInfo.ifscCode", e.target.value)}
-                          className="w-full px-4 py-3 rounded-xl border border-border bg-background focus:border-cta focus:ring-1 focus:ring-cta focus:outline-none transition-all"
+                          className="w-full px-3 md:px-4 py-2.5 md:py-3 rounded-xl border border-border bg-background focus:border-cta focus:ring-1 focus:ring-cta focus:outline-none transition-all text-base"
                           placeholder="HDFC0001234"
                         />
                       </div>
@@ -468,10 +501,10 @@ export function InvoiceForm({ isOpen, onClose }: InvoiceFormProps) {
               )}
 
               {step === 4 && (
-                <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="space-y-5">
-                  <div className="grid sm:grid-cols-2 gap-6">
+                <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="space-y-4 md:space-y-5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
                     <div>
-                      <h3 className="text-lg font-semibold mb-4">Client Details</h3>
+                      <h3 className="text-base md:text-lg font-semibold mb-3 md:mb-4">Client Details</h3>
                       <div className="space-y-3">
                         <div>
                           <label className="text-sm font-medium mb-1.5 block">Client Name *</label>
@@ -479,7 +512,7 @@ export function InvoiceForm({ isOpen, onClose }: InvoiceFormProps) {
                             type="text"
                             value={data.clientInfo.name}
                             onChange={(e) => updateData("clientInfo.name", e.target.value)}
-                            className="w-full px-4 py-3 rounded-xl border border-border bg-background focus:border-cta focus:ring-1 focus:ring-cta focus:outline-none transition-all"
+                            className="w-full px-3 md:px-4 py-2.5 md:py-3 rounded-xl border border-border bg-background focus:border-cta focus:ring-1 focus:ring-cta focus:outline-none transition-all text-base"
                             placeholder="Client Name"
                           />
                         </div>
@@ -489,7 +522,7 @@ export function InvoiceForm({ isOpen, onClose }: InvoiceFormProps) {
                             type="text"
                             value={data.clientInfo.company}
                             onChange={(e) => updateData("clientInfo.company", e.target.value)}
-                            className="w-full px-4 py-3 rounded-xl border border-border bg-background focus:border-cta focus:ring-1 focus:ring-cta focus:outline-none transition-all"
+                            className="w-full px-3 md:px-4 py-2.5 md:py-3 rounded-xl border border-border bg-background focus:border-cta focus:ring-1 focus:ring-cta focus:outline-none transition-all text-base"
                             placeholder="Company Name"
                           />
                         </div>
@@ -499,7 +532,7 @@ export function InvoiceForm({ isOpen, onClose }: InvoiceFormProps) {
                             type="email"
                             value={data.clientInfo.email}
                             onChange={(e) => updateData("clientInfo.email", e.target.value)}
-                            className="w-full px-4 py-3 rounded-xl border border-border bg-background focus:border-cta focus:ring-1 focus:ring-cta focus:outline-none transition-all"
+                            className="w-full px-3 md:px-4 py-2.5 md:py-3 rounded-xl border border-border bg-background focus:border-cta focus:ring-1 focus:ring-cta focus:outline-none transition-all text-base"
                             placeholder="client@company.com"
                           />
                         </div>
@@ -509,7 +542,7 @@ export function InvoiceForm({ isOpen, onClose }: InvoiceFormProps) {
                             type="text"
                             value={data.clientInfo.address}
                             onChange={(e) => updateData("clientInfo.address", e.target.value)}
-                            className="w-full px-4 py-3 rounded-xl border border-border bg-background focus:border-cta focus:ring-1 focus:ring-cta focus:outline-none transition-all"
+                            className="w-full px-3 md:px-4 py-2.5 md:py-3 rounded-xl border border-border bg-background focus:border-cta focus:ring-1 focus:ring-cta focus:outline-none transition-all text-base"
                             placeholder="Client address"
                           />
                         </div>
@@ -520,7 +553,7 @@ export function InvoiceForm({ isOpen, onClose }: InvoiceFormProps) {
                               type="text"
                               value={data.clientInfo.city}
                               onChange={(e) => updateData("clientInfo.city", e.target.value)}
-                              className="w-full px-4 py-3 rounded-xl border border-border bg-background focus:border-cta focus:ring-1 focus:ring-cta focus:outline-none transition-all"
+                              className="w-full px-3 md:px-4 py-2.5 md:py-3 rounded-xl border border-border bg-background focus:border-cta focus:ring-1 focus:ring-cta focus:outline-none transition-all text-base"
                               placeholder="City"
                             />
                           </div>
@@ -530,7 +563,7 @@ export function InvoiceForm({ isOpen, onClose }: InvoiceFormProps) {
                               type="text"
                               value={data.clientInfo.state}
                               onChange={(e) => updateData("clientInfo.state", e.target.value)}
-                              className="w-full px-4 py-3 rounded-xl border border-border bg-background focus:border-cta focus:ring-1 focus:ring-cta focus:outline-none transition-all"
+                              className="w-full px-3 md:px-4 py-2.5 md:py-3 rounded-xl border border-border bg-background focus:border-cta focus:ring-1 focus:ring-cta focus:outline-none transition-all text-base"
                               placeholder="State"
                             />
                           </div>
@@ -539,7 +572,7 @@ export function InvoiceForm({ isOpen, onClose }: InvoiceFormProps) {
                     </div>
 
                     <div>
-                      <h3 className="text-lg font-semibold mb-4">Invoice Details</h3>
+                      <h3 className="text-base md:text-lg font-semibold mb-3 md:mb-4">Invoice Details</h3>
                       <div className="space-y-3">
                         <div className="grid grid-cols-2 gap-3">
                           <div>
@@ -548,7 +581,7 @@ export function InvoiceForm({ isOpen, onClose }: InvoiceFormProps) {
                               type="text"
                               value={data.invoiceDetails.invoiceNumber}
                               onChange={(e) => updateData("invoiceDetails.invoiceNumber", e.target.value)}
-                              className="w-full px-4 py-3 rounded-xl border border-border bg-background focus:border-cta focus:ring-1 focus:ring-cta focus:outline-none transition-all"
+                              className="w-full px-3 md:px-4 py-2.5 md:py-3 rounded-xl border border-border bg-background focus:border-cta focus:ring-1 focus:ring-cta focus:outline-none transition-all text-base"
                             />
                           </div>
                           <div>
@@ -557,7 +590,7 @@ export function InvoiceForm({ isOpen, onClose }: InvoiceFormProps) {
                               type="date"
                               value={data.invoiceDetails.invoiceDate}
                               onChange={(e) => updateData("invoiceDetails.invoiceDate", e.target.value)}
-                              className="w-full px-4 py-3 rounded-xl border border-border bg-background focus:border-cta focus:ring-1 focus:ring-cta focus:outline-none transition-all"
+                              className="w-full px-3 md:px-4 py-2.5 md:py-3 rounded-xl border border-border bg-background focus:border-cta focus:ring-1 focus:ring-cta focus:outline-none transition-all text-base"
                             />
                           </div>
                         </div>
@@ -567,7 +600,7 @@ export function InvoiceForm({ isOpen, onClose }: InvoiceFormProps) {
                             type="date"
                             value={data.invoiceDetails.dueDate}
                             onChange={(e) => updateData("invoiceDetails.dueDate", e.target.value)}
-                            className="w-full px-4 py-3 rounded-xl border border-border bg-background focus:border-cta focus:ring-1 focus:ring-cta focus:outline-none transition-all"
+                            className="w-full px-3 md:px-4 py-2.5 md:py-3 rounded-xl border border-border bg-background focus:border-cta focus:ring-1 focus:ring-cta focus:outline-none transition-all text-base"
                           />
                         </div>
                         <div>
@@ -575,7 +608,7 @@ export function InvoiceForm({ isOpen, onClose }: InvoiceFormProps) {
                           <textarea
                             value={data.notes}
                             onChange={(e) => updateData("notes", e.target.value)}
-                            className="w-full px-4 py-3 rounded-xl border border-border bg-background focus:border-cta focus:ring-1 focus:ring-cta focus:outline-none transition-all resize-none"
+                            className="w-full px-3 md:px-4 py-2.5 md:py-3 rounded-xl border border-border bg-background focus:border-cta focus:ring-1 focus:ring-cta focus:outline-none transition-all resize-none text-base"
                             rows={2}
                             placeholder="Payment terms, thank you note..."
                           />
@@ -584,10 +617,10 @@ export function InvoiceForm({ isOpen, onClose }: InvoiceFormProps) {
                     </div>
                   </div>
 
-                  <div className="border-t border-border pt-5 mt-5">
-                    <h3 className="text-lg font-semibold mb-4">Line Items</h3>
-                    <div className="space-y-2">
-                      <div className="grid grid-cols-12 gap-2 text-xs font-medium text-muted-foreground px-2">
+                  <div className="border-t border-border pt-4 md:pt-5 mt-4 md:mt-5">
+                    <h3 className="text-base md:text-lg font-semibold mb-3 md:mb-4">Line Items</h3>
+                    <div className="space-y-2 overflow-x-auto">
+                      <div className="hidden md:grid grid-cols-12 gap-2 text-xs font-medium text-muted-foreground px-2">
                         <div className="col-span-5">Description</div>
                         <div className="col-span-2 text-center">HSN</div>
                         <div className="col-span-1 text-center">Qty</div>
@@ -595,8 +628,9 @@ export function InvoiceForm({ isOpen, onClose }: InvoiceFormProps) {
                         <div className="col-span-2 text-right">Amount</div>
                       </div>
                       {data.items.map((item, index) => (
-                        <div key={index} className="grid grid-cols-12 gap-2 items-center">
-                          <div className="col-span-5">
+                        <div key={index} className="grid grid-cols-4 md:grid-cols-12 gap-2 items-center">
+                          <div className="col-span-4 md:col-span-5">
+                            <label className="text-xs text-muted-foreground md:hidden mb-1 block">Description</label>
                             <input
                               type="text"
                               value={item.description}
@@ -605,36 +639,43 @@ export function InvoiceForm({ isOpen, onClose }: InvoiceFormProps) {
                               placeholder="Service or product"
                             />
                           </div>
-                          <div className="col-span-2">
+                          <div className="col-span-1 md:col-span-2">
+                            <label className="text-xs text-muted-foreground md:hidden mb-1 block text-center">HSN</label>
                             <input
                               type="text"
                               value={item.hsnCode}
                               onChange={(e) => updateItem(index, "hsnCode", e.target.value)}
-                              className="w-full px-3 py-2.5 rounded-lg border border-border bg-background focus:border-cta focus:outline-none text-sm text-center"
+                              className="w-full px-2 py-2.5 rounded-lg border border-border bg-background focus:border-cta focus:outline-none text-sm text-center"
                               placeholder="HSN"
                             />
                           </div>
-                          <div className="col-span-1">
+                          <div className="col-span-1 md:col-span-1">
+                            <label className="text-xs text-muted-foreground md:hidden mb-1 block text-center">Qty</label>
                             <input
                               type="number"
                               value={item.quantity}
                               onChange={(e) => updateItem(index, "quantity", parseFloat(e.target.value) || 0)}
-                              className="w-full px-3 py-2.5 rounded-lg border border-border bg-background focus:border-cta focus:outline-none text-sm text-center"
+                              className="w-full px-2 py-2.5 rounded-lg border border-border bg-background focus:border-cta focus:outline-none text-sm text-center"
                               min="1"
                             />
                           </div>
-                          <div className="col-span-2">
+                          <div className="col-span-1 md:col-span-2">
+                            <label className="text-xs text-muted-foreground md:hidden mb-1 block text-right">Rate</label>
                             <input
                               type="number"
                               value={item.rate}
                               onChange={(e) => updateItem(index, "rate", parseFloat(e.target.value) || 0)}
-                              className="w-full px-3 py-2.5 rounded-lg border border-border bg-background focus:border-cta focus:outline-none text-sm text-right"
+                              className="w-full px-2 py-2.5 rounded-lg border border-border bg-background focus:border-cta focus:outline-none text-sm text-right"
                               min="0"
                               step="0.01"
                             />
                           </div>
-                          <div className="col-span-2 flex items-center gap-1">
-                            <span className="text-sm font-medium flex-1 text-right">
+                          <div className="col-span-1 md:col-span-2 flex items-center gap-1">
+                            <span className="text-sm font-medium flex-1 text-right hidden md:block">
+                              ₹{(item.quantity * item.rate).toLocaleString("en-IN")}
+                            </span>
+                            <label className="text-xs text-muted-foreground md:hidden mb-1 block text-right">Total</label>
+                            <span className="text-sm font-medium md:hidden">
                               ₹{(item.quantity * item.rate).toLocaleString("en-IN")}
                             </span>
                             <button
@@ -659,42 +700,42 @@ export function InvoiceForm({ isOpen, onClose }: InvoiceFormProps) {
               )}
 
               {step === 5 && (
-                <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="space-y-4">
-                  <div className="flex items-center justify-between">
+                <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="space-y-3 md:space-y-4">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
-                      <h3 className="text-xl font-bold">Preview</h3>
+                      <h3 className="text-lg md:text-xl font-bold">Preview</h3>
                       <p className="text-sm text-muted-foreground">Review before downloading</p>
                     </div>
                     <Button 
                       variant="cta" 
                       onClick={handleDownloadPDF} 
                       disabled={isGenerating}
-                      className="gap-2"
+                      className="gap-2 text-sm md:text-base"
                     >
                       <Download className="w-4 h-4" />
                       {isGenerating ? "Generating..." : "Download PDF"}
                     </Button>
                   </div>
                   
-                  <div className="border border-border rounded-xl overflow-hidden shadow-lg">
+                  <div className="border border-border rounded-xl overflow-hidden shadow-lg -mx-4 md:mx-0">
                     <InvoicePreview data={data} ref={invoiceRef} />
                   </div>
                 </motion.div>
               )}
             </div>
 
-            <div className="flex items-center justify-between p-5 border-t border-border bg-muted/20">
+            <div className="flex items-center justify-between p-3 md:p-5 border-t border-border bg-muted/20 gap-3">
               <button
                 onClick={() => step > 1 && setStep(step - 1)}
                 disabled={step === 1}
-                className="flex items-center gap-2 px-5 py-2.5 rounded-xl border border-border hover:bg-muted transition-all disabled:opacity-50 disabled:cursor-not-allowed font-medium"
+                className="flex items-center gap-1.5 md:gap-2 px-4 md:px-5 py-2.5 rounded-xl border border-border hover:bg-muted transition-all disabled:opacity-50 disabled:cursor-not-allowed font-medium text-sm md:text-base"
               >
                 <ChevronLeft className="w-4 h-4" />
-                Back
+                <span className="hidden sm:inline">Back</span>
               </button>
               
               {step < totalSteps ? (
-                <Button variant="cta" onClick={() => setStep(step + 1)} className="gap-2 px-6">
+                <Button variant="cta" onClick={() => setStep(step + 1)} className="gap-1.5 md:gap-2 px-4 md:px-6 text-sm md:text-base">
                   Continue
                   <ChevronRight className="w-4 h-4" />
                 </Button>
@@ -703,7 +744,7 @@ export function InvoiceForm({ isOpen, onClose }: InvoiceFormProps) {
                   variant="cta" 
                   onClick={handleDownloadPDF} 
                   disabled={isGenerating}
-                  className="gap-2 px-6"
+                  className="gap-1.5 md:gap-2 px-4 md:px-6 text-sm md:text-base"
                 >
                   <Download className="w-4 h-4" />
                   {isGenerating ? "Generating..." : "Download PDF"}
@@ -720,7 +761,7 @@ export function InvoiceForm({ isOpen, onClose }: InvoiceFormProps) {
 import { forwardRef } from "react";
 
 const InvoicePreview = forwardRef<HTMLDivElement, { data: InvoiceData }>(function InvoicePreview({ data }, ref) {
-  const theme = data.theme;
+  const theme = data.theme || invoiceThemes[0];
   const subtotal = data.items.reduce((sum, item) => sum + item.quantity * item.rate, 0);
   const tax = (subtotal * data.taxRate) / 100;
   const total = subtotal + tax;
@@ -751,31 +792,31 @@ const InvoicePreview = forwardRef<HTMLDivElement, { data: InvoiceData }>(functio
   return (
     <div 
       ref={ref} 
-      className="p-8 md:p-10 mx-auto"
+      className="p-4 md:p-8 lg:p-10 mx-auto"
       style={{ 
         backgroundColor: theme.background, 
-        minHeight: "900px",
+        minHeight: "700px",
         maxWidth: "800px",
         fontFamily: "'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
       }}
     >
-      <div className="flex justify-between items-start mb-10">
-        <div className="flex items-center gap-4">
+      <div className="flex flex-col sm:flex-row justify-between items-start gap-4 mb-6 md:mb-10">
+        <div className="flex items-center gap-3 md:gap-4">
           <div
-            className="w-14 h-14 rounded-xl flex items-center justify-center text-white font-bold text-xl"
+            className="w-10 h-10 md:w-14 md:h-14 rounded-lg md:rounded-xl flex items-center justify-center text-white font-bold text-lg md:text-xl"
             style={{ backgroundColor: theme.primary }}
           >
             {data.userInfo.name ? data.userInfo.name[0].toUpperCase() : "I"}
           </div>
           <div>
             <h1 
-              className="text-2xl font-bold tracking-tight"
+              className="text-lg md:text-2xl font-bold tracking-tight"
               style={{ color: theme.primary }}
             >
               {typeLabels[data.type]}
             </h1>
             <p 
-              className="text-sm font-medium mt-0.5"
+              className="text-xs md:text-sm font-medium mt-0.5"
               style={{ color: theme.secondary }}
             >
               #{data.invoiceDetails.invoiceNumber}
@@ -783,9 +824,9 @@ const InvoicePreview = forwardRef<HTMLDivElement, { data: InvoiceData }>(functio
           </div>
         </div>
         
-        <div className="text-right">
+        <div className="text-left sm:text-right">
           <p 
-            className="font-bold text-lg"
+            className="font-bold text-base md:text-lg"
             style={{ color: theme.primary }}
           >
             {data.userInfo.name || "Your Business"}
@@ -808,18 +849,18 @@ const InvoicePreview = forwardRef<HTMLDivElement, { data: InvoiceData }>(functio
       </div>
 
       <div 
-        className="grid grid-cols-2 gap-10 mb-10 p-6 rounded-2xl"
+        className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-10 mb-6 md:mb-10 p-4 md:p-6 rounded-xl md:rounded-2xl"
         style={{ backgroundColor: theme.primary + "08" }}
       >
         <div>
           <p 
-            className="text-xs font-semibold uppercase tracking-wider mb-3"
+            className="text-xs font-semibold uppercase tracking-wider mb-2 md:mb-3"
             style={{ color: theme.accent }}
           >
             From
           </p>
           <p 
-            className="font-bold text-lg"
+            className="font-bold text-base md:text-lg"
             style={{ color: theme.primary }}
           >
             {data.userInfo.name || "Your Name"}
@@ -839,13 +880,13 @@ const InvoicePreview = forwardRef<HTMLDivElement, { data: InvoiceData }>(functio
         
         <div>
           <p 
-            className="text-xs font-semibold uppercase tracking-wider mb-3"
+            className="text-xs font-semibold uppercase tracking-wider mb-2 md:mb-3"
             style={{ color: theme.accent }}
           >
             Bill To
           </p>
           <p 
-            className="font-bold text-lg"
+            className="font-bold text-base md:text-lg"
             style={{ color: theme.primary }}
           >
             {data.clientInfo.name || "Client Name"}
@@ -871,7 +912,7 @@ const InvoicePreview = forwardRef<HTMLDivElement, { data: InvoiceData }>(functio
       </div>
 
       <div 
-        className="grid grid-cols-3 gap-4 mb-10 p-5 rounded-2xl"
+        className="grid grid-cols-1 sm:grid-cols-3 gap-3 md:gap-4 mb-6 md:mb-10 p-3 md:p-5 rounded-xl md:rounded-2xl"
         style={{ backgroundColor: theme.background, border: `1px solid ${theme.accent}20` }}
       >
         <div>
@@ -910,7 +951,7 @@ const InvoicePreview = forwardRef<HTMLDivElement, { data: InvoiceData }>(functio
             Total Due
           </p>
           <p 
-            className="font-bold text-2xl"
+            className="font-bold text-xl md:text-2xl"
             style={{ color: theme.primary }}
           >
             {formatCurrency(total)}
@@ -918,39 +959,39 @@ const InvoicePreview = forwardRef<HTMLDivElement, { data: InvoiceData }>(functio
         </div>
       </div>
 
-      <div className="mb-8">
-        <table className="w-full">
+      <div className="mb-6 md:mb-8 overflow-x-auto">
+        <table className="w-full min-w-[500px]">
           <thead>
             <tr 
               className="border-b-2"
               style={{ borderColor: theme.primary }}
             >
               <th 
-                className="text-left py-4 text-xs font-semibold uppercase tracking-wider"
+                className="text-left py-3 md:py-4 text-xs font-semibold uppercase tracking-wider"
                 style={{ color: theme.accent }}
               >
                 Description
               </th>
               <th 
-                className="text-center py-4 text-xs font-semibold uppercase tracking-wider"
+                className="text-center py-3 md:py-4 text-xs font-semibold uppercase tracking-wider hidden sm:table-cell"
                 style={{ color: theme.accent }}
               >
                 HSN
               </th>
               <th 
-                className="text-center py-4 text-xs font-semibold uppercase tracking-wider"
+                className="text-center py-3 md:py-4 text-xs font-semibold uppercase tracking-wider"
                 style={{ color: theme.accent }}
               >
                 Qty
               </th>
               <th 
-                className="text-right py-4 text-xs font-semibold uppercase tracking-wider"
+                className="text-right py-3 md:py-4 text-xs font-semibold uppercase tracking-wider hidden sm:table-cell"
                 style={{ color: theme.accent }}
               >
                 Rate
               </th>
               <th 
-                className="text-right py-4 text-xs font-semibold uppercase tracking-wider"
+                className="text-right py-3 md:py-4 text-xs font-semibold uppercase tracking-wider"
                 style={{ color: theme.accent }}
               >
                 Amount
@@ -964,12 +1005,12 @@ const InvoicePreview = forwardRef<HTMLDivElement, { data: InvoiceData }>(functio
                 className="border-b"
                 style={{ borderColor: theme.accent + "15" }}
               >
-                <td className="py-4" style={{ color: theme.textColor }}>{item.description || "—"}</td>
-                <td className="py-4 text-center" style={{ color: theme.secondary }}>{item.hsnCode || "—"}</td>
-                <td className="py-4 text-center" style={{ color: theme.secondary }}>{item.quantity}</td>
-                <td className="py-4 text-right" style={{ color: theme.secondary }}>{formatCurrency(item.rate)}</td>
+                <td className="py-3 md:py-4" style={{ color: theme.textColor }}>{item.description || "—"}</td>
+                <td className="py-3 md:py-4 text-center hidden sm:table-cell" style={{ color: theme.secondary }}>{item.hsnCode || "—"}</td>
+                <td className="py-3 md:py-4 text-center" style={{ color: theme.secondary }}>{item.quantity}</td>
+                <td className="py-3 md:py-4 text-right hidden sm:table-cell" style={{ color: theme.secondary }}>{formatCurrency(item.rate)}</td>
                 <td 
-                  className="py-4 text-right font-semibold"
+                  className="py-3 md:py-4 text-right font-semibold"
                   style={{ color: theme.primary }}
                 >
                   {formatCurrency(item.quantity * item.rate)}
@@ -980,8 +1021,8 @@ const InvoicePreview = forwardRef<HTMLDivElement, { data: InvoiceData }>(functio
         </table>
       </div>
 
-      <div className="flex justify-end mb-10">
-        <div className="w-72">
+      <div className="flex justify-end mb-6 md:mb-10">
+        <div className="w-48 md:w-72">
           <div 
             className="flex justify-between py-3"
             style={{ color: theme.secondary }}

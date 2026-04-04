@@ -68,51 +68,33 @@ body {
   cursor: none;
 }
 
-/* Custom Gaming Cursor */
-.cursor-dot,
-.cursor-outline {
+/* Custom Window Cursor */
+.custom-window-cursor {
   position: fixed;
   top: 0;
   left: 0;
+  width: 32px;
+  height: 32px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 24 24'%3E%3Cpath fill='%23FFF' stroke='%23000' stroke-width='2' d='M5.5 3.21V20.8c0 .45.54.67.85.35l4.86-4.86a.5.5 0 0 1 .35-.15h6.87a.5.5 0 0 0 .35-.85L6.35 2.85a.5.5 0 0 0-.85.35Z'%3E%3C/path%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
   transform: translate(-50%, -50%);
-  border-radius: 50%;
   z-index: 9999;
   pointer-events: none;
+  transition: width 0.2s, height 0.2s;
 }
 
-.cursor-dot {
-  width: 8px;
-  height: 8px;
-  background-color: #0A0A0A;
-}
-
-.cursor-outline {
+.custom-window-cursor.hovering {
   width: 40px;
   height: 40px;
-  border: 2px solid #0A0A0A;
-  transition: width 0.2s, height 0.2s, background-color 0.2s;
 }
 
-.cursor-dot.hovering,
-.cursor-outline.hovering {
-  width: 12px;
-  height: 12px;
-  background-color: #0A0A0A;
-}
-
-.cursor-outline.hovering {
-  width: 60px;
-  height: 60px;
-  background-color: rgba(10, 10, 10, 0.1);
-}
-
-/* Hide cursor on touch devices */
-@media (hover: none) and (pointer: coarse) {
+/* Hide cursor on touch devices and tablets */
+@media (max-width: 1024px), (hover: none) and (pointer: coarse) {
   body {
     cursor: auto;
   }
-  .cursor-dot,
-  .cursor-outline {
+  .custom-window-cursor {
     display: none;
   }
 }

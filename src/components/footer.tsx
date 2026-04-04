@@ -3,29 +3,42 @@
 import Link from "next/link";
 import { FileText } from "lucide-react";
 
-const footerLinks = [
-  {
-    title: "Generator",
-    links: [
-      { href: "/gst-invoice-generator", label: "GST Invoice" },
-      { href: "/freelancer-invoice-generator", label: "For Freelancers" },
-      { href: "/simple-invoice-template", label: "Templates" },
-    ]
-  },
-  {
-    title: "Company",
-    links: [
-      { href: "/about", label: "About Us" },
-      { href: "/contact", label: "Contact" },
-      { href: "/privacy", label: "Privacy Policy" },
-      { href: "/terms", label: "Terms of Service" },
-    ]
-  }
+const invoiceTypesPart1 = [
+  { href: "/freelancer-invoice-generator", label: "Freelancer" },
+  { href: "/agency-invoice-generator", label: "Agency" },
+  { href: "/business-invoice-generator", label: "Business" },
+  { href: "/consultant-invoice-generator", label: "Consultant" },
+  { href: "/creator-invoice-generator", label: "Creator" },
+  { href: "/photography-invoice-generator", label: "Photography" },
+  { href: "/web-development-invoice-generator", label: "Web Development" },
+];
+
+const invoiceTypesPart2 = [
+  { href: "/ecommerce-invoice-generator", label: "E-commerce" },
+  { href: "/construction-invoice-generator", label: "Construction" },
+  { href: "/healthcare-invoice-generator", label: "Healthcare" },
+  { href: "/education-invoice-generator", label: "Education" },
+  { href: "/nonprofit-invoice-generator", label: "Nonprofit" },
+  { href: "/legal-invoice-generator", label: "Legal" },
+  { href: "/real-estate-invoice-generator", label: "Real Estate" },
+];
+
+const documentTypes = [
+  { href: "/quote-generator", label: "Quote Generator" },
+  { href: "/receipt-generator", label: "Receipt Generator" },
+  { href: "/estimate-generator", label: "Estimate Generator" },
+];
+
+const companyLinks = [
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+  { href: "/privacy", label: "Privacy" },
+  { href: "/terms", label: "Terms" },
 ];
 
 export function Footer() {
   return (
-    <footer className="py-10 border-t border-border px-6">
+    <footer className="py-6 border-t border-border px-6">
       <div className="max-w-6xl mx-auto">
         <div className="flex flex-col md:flex-row justify-between items-start gap-8">
           <div className="flex flex-col gap-4">
@@ -36,25 +49,51 @@ export function Footer() {
               <span className="font-semibold">InvoiceGen</span>
             </Link>
             <p className="text-sm text-muted-foreground max-w-xs">
-              Free invoice generator for Indian freelancers. Create professional invoices in 60 seconds.
+              Free invoice generator. Create professional invoices in 60 seconds.
             </p>
           </div>
           
-          <div className="flex gap-12">
-            {footerLinks.map((group) => (
-              <div key={group.title} className="flex flex-col gap-3">
-                <h4 className="font-semibold text-sm">{group.title}</h4>
-                {group.links.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-                  >
+          <div className="flex gap-8 text-sm">
+            <div className="flex flex-col gap-2">
+              <h4 className="font-medium text-foreground">Invoice Types</h4>
+              <div className="flex flex-col gap-1.5">
+                {invoiceTypesPart1.map((link) => (
+                  <Link key={link.href} href={link.href} className="text-muted-foreground hover:text-foreground transition-colors">
                     {link.label}
                   </Link>
                 ))}
               </div>
-            ))}
+            </div>
+            <div className="flex flex-col gap-2">
+              <h4 className="font-medium text-foreground invisible">.</h4>
+              <div className="flex flex-col gap-1.5">
+                {invoiceTypesPart2.map((link) => (
+                  <Link key={link.href} href={link.href} className="text-muted-foreground hover:text-foreground transition-colors">
+                    {link.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
+            <div className="flex flex-col gap-2">
+              <h4 className="font-medium text-foreground">Documents</h4>
+              <div className="flex flex-col gap-1.5">
+                {documentTypes.map((link) => (
+                  <Link key={link.href} href={link.href} className="text-muted-foreground hover:text-foreground transition-colors">
+                    {link.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
+            <div className="flex flex-col gap-2">
+              <h4 className="font-medium text-foreground">Company</h4>
+              <div className="flex flex-col gap-1.5">
+                {companyLinks.map((link) => (
+                  <Link key={link.href} href={link.href} className="text-muted-foreground hover:text-foreground transition-colors">
+                    {link.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
         

@@ -83,32 +83,32 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-background text-foreground overflow-hidden">
       {/* Hero - Split Layout */}
-      <section className="pt-32 pb-20 px-6">
+      <section className="pt-20 md:pt-32 pb-12 md:pb-20 px-4 md:px-6">
         <div className="max-w-6xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-20 items-center">
             {/* Left - Text */}
-            <div className="order-2 lg:order-1">
+            <div className="order-2 lg:order-1 text-center lg:text-left">
               <AnimatedSection>
-                <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight mb-8 leading-[1.1]">
+                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold tracking-tight mb-4 md:mb-8 leading-[1.1]">
                   Create your first invoice in{" "}
                   <span className="text-money">60 seconds</span>
                 </h1>
               </AnimatedSection>
               
               <AnimatedSection delay={0.1}>
-                <p className="text-xl text-muted-foreground mb-10 max-w-lg leading-relaxed">
+                <p className="text-base md:text-xl text-muted-foreground mb-6 md:mb-10 max-w-lg mx-auto lg:mx-0 leading-relaxed">
                   No account needed. No learning curve. 
                   Just fill in the blanks, download, and send.
                 </p>
               </AnimatedSection>
               
               <AnimatedSection delay={0.2}>
-                <div className="flex flex-col sm:flex-row gap-4">
-                  <Button variant="cta" size="lg" className="gap-2 px-8 py-4 text-base rounded-lg" onClick={openInvoice}>
-                    <ZapIcon className="w-5 h-5" />
+                <div className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center lg:justify-start">
+                  <Button variant="cta" size="lg" className="gap-2 px-6 md:px-8 py-3 md:py-4 text-sm md:text-base rounded-lg" onClick={openInvoice}>
+                    <ZapIcon className="w-4 h-4 md:w-5 md:h-5" />
                     Create Free Invoice
                   </Button>
-                  <Button variant="outline" size="lg" className="gap-2 px-8 py-4" onClick={openInvoice}>
+                  <Button variant="outline" size="lg" className="gap-2 px-6 md:px-8 py-3 md:py-4 text-sm md:text-base" onClick={openInvoice}>
                     <Play className="w-4 h-4" />
                     See how it works
                   </Button>
@@ -116,7 +116,7 @@ export default function Home() {
               </AnimatedSection>
 
               <AnimatedSection delay={0.3}>
-                <div className="flex flex-wrap gap-6 text-sm text-muted-foreground mt-8">
+                <div className="flex flex-wrap gap-4 md:gap-6 text-sm text-muted-foreground mt-6 md:mt-8 justify-center lg:justify-start">
                   <span className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-money" /> No credit card
                   </span>
@@ -131,7 +131,7 @@ export default function Home() {
             </div>
 
             {/* Right - Invoice Card with offset */}
-            <div className="order-1 lg:order-2 relative">
+            <div className="order-1 lg:order-2 relative mx-auto lg:mx-0 max-w-md lg:max-w-none">
               <motion.div
                 initial={{ opacity: 0, y: 40 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -139,42 +139,42 @@ export default function Home() {
                 whileHover={{ y: -8 }}
                 className="relative z-10"
               >
-                <div className="bg-card rounded-lg border border-border shadow-[0_30px_60px_rgba(0,0,0,0.12)] p-8 -rotate-2 hover:rotate-0 transition-transform duration-500">
-                  <div className="flex justify-between items-start mb-8">
+                <div className="bg-card rounded-lg border border-border shadow-[0_30px_60px_rgba(0,0,0,0.12)] p-4 md:p-8 -rotate-2 hover:rotate-0 transition-transform duration-500">
+                  <div className="flex justify-between items-start mb-4 md:mb-8">
                     <div>
-                      <div className="flex items-center gap-2 mb-2">
-                        <div className="w-10 h-10 rounded-lg bg-primary flex items-center justify-center">
-                          <FileText className="w-5 h-5 text-primary-foreground" />
+                      <div className="flex items-center gap-2 mb-1 md:mb-2">
+                        <div className="w-8 h-8 md:w-10 md:h-10 rounded-lg bg-primary flex items-center justify-center">
+                          <FileText className="w-4 h-4 md:w-5 md:h-5 text-primary-foreground" />
                         </div>
-                        <span className="font-bold text-xl">INVOICE</span>
+                        <span className="font-bold text-lg md:text-xl">INVOICE</span>
                       </div>
-                      <p className="text-sm text-muted-foreground">#INV-2026-0001</p>
+                      <p className="text-xs md:text-sm text-muted-foreground">#INV-2026-0001</p>
                     </div>
                     <div className="text-right">
-                      <p className="font-semibold">Your Business</p>
-                      <p className="text-sm text-muted-foreground">your@email.com</p>
+                      <p className="font-semibold text-sm md:text-base">Your Business</p>
+                      <p className="text-xs md:text-sm text-muted-foreground">your@email.com</p>
                     </div>
                   </div>
-                  <div className="flex justify-between items-end mb-8">
+                  <div className="flex justify-between items-end mb-4 md:mb-8">
                     <div>
-                      <p className="text-sm text-muted-foreground mb-1">Bill To</p>
-                      <p className="font-medium">Client Company</p>
+                      <p className="text-xs md:text-sm text-muted-foreground mb-1">Bill To</p>
+                      <p className="font-medium text-sm md:text-base">Client Company</p>
                     </div>
                     <div className="text-right">
-                      <p className="text-sm text-muted-foreground">Amount Due</p>
-                      <p className="text-3xl font-bold text-money">₹1,50,000</p>
+                      <p className="text-xs md:text-sm text-muted-foreground">Amount Due</p>
+                      <p className="text-2xl md:text-3xl font-bold text-money">₹1,50,000</p>
                     </div>
                   </div>
-                  <div className="border-t border-border pt-4">
-                    <div className="flex justify-between py-2 text-sm font-medium">
+                  <div className="border-t border-border pt-3 md:pt-4">
+                    <div className="flex justify-between py-1.5 md:py-2 text-xs md:text-sm font-medium">
                       <span>Description</span>
                       <span>Amount</span>
                     </div>
-                    <div className="flex justify-between py-2 text-sm">
+                    <div className="flex justify-between py-1.5 md:py-2 text-xs md:text-sm">
                       <span>Website Development</span>
                       <span>₹1,25,000</span>
                     </div>
-                    <div className="flex justify-between py-2 text-sm text-muted-foreground">
+                    <div className="flex justify-between py-1.5 md:py-2 text-xs md:text-sm text-muted-foreground">
                       <span>GST (18%)</span>
                       <span>₹22,500</span>
                     </div>

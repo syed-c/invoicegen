@@ -1,8 +1,8 @@
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "About InvoiceGen | Free Invoice Generator for India",
-  description: "Learn the story behind InvoiceGen - a free tool built to help Indian freelancers and small businesses create professional invoices easily.",
+  title: "About InvoiceGen | Free Invoice Generator",
+  description: "Learn the story behind InvoiceGen - a free tool built to help freelancers and small businesses worldwide create professional invoices easily.",
 };
 
 export default function Page() {
@@ -58,7 +58,7 @@ export default function Page() {
                   <p className="text-sm text-muted-foreground mt-2">Active Users</p>
                 </div>
                 <div className="text-center p-6">
-                  <p className="text-4xl font-bold text-money">₹2Cr+</p>
+                  <p className="text-4xl font-bold text-money">$2M+</p>
                   <p className="text-sm text-muted-foreground mt-2">Invoiced Value</p>
                 </div>
                 <div className="text-center p-6">
@@ -103,9 +103,9 @@ export default function Page() {
           <div className="max-w-3xl mx-auto text-center">
             <h2 className="text-3xl font-bold mb-6">Our Mission</h2>
             <p className="text-xl text-muted-foreground leading-relaxed">
-              To democratize professional invoicing for every Indian freelancer and small business. 
+              To democratize professional invoicing for every freelancer and small business worldwide. 
               We want every creative, consultant, and entrepreneur to send invoices that look 
-              premium - without spending a rupee.
+              premium - without spending a penny.
             </p>
           </div>
         </section>

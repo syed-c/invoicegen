@@ -1,8 +1,8 @@
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Contact Us | InvoiceGen Support",
-  description: "Get in touch with the InvoiceGen team. We love hearing from users - questions, feedback, or partnership inquiries.",
+  title: "Contact Us | InvoiceGen - Free Invoice Generator",
+  description: "Get in touch with InvoiceGen. Questions, feedback, or partnership inquiries. We love hearing from users worldwide.",
 };
 
 export default function Page() {
@@ -120,19 +120,27 @@ export default function Page() {
           <div className="grid md:grid-cols-2 gap-6">
             <div className="p-6 bg-muted rounded-xl">
               <h3 className="font-semibold mb-2">Is InvoiceGen really free?</h3>
-              <p className="text-muted-foreground text-sm">Yes! Unlimited free invoices, forever. No credit card required.</p>
+              <p className="text-muted-foreground text-sm">Yes! Unlimited free invoices, quotes, receipts, and estimates. Forever. No credit card required.</p>
             </div>
             <div className="p-6 bg-muted rounded-xl">
-              <h3 className="font-semibold mb-2">Do you offer refunds?</h3>
-              <p className="text-muted-foreground text-sm">We're free, so refunds aren't applicable! But if you have issues, let us know.</p>
+              <h3 className="font-semibold mb-2">Do I need to create an account?</h3>
+              <p className="text-muted-foreground text-sm">No account needed. Just enter your details, create your document, and download it instantly.</p>
             </div>
             <div className="p-6 bg-muted rounded-xl">
               <h3 className="font-semibold mb-2">Can I use InvoiceGen for my business?</h3>
-              <p className="text-muted-foreground text-sm">Absolutely! Perfect for freelancers, small businesses, agencies, and consultants.</p>
+              <p className="text-muted-foreground text-sm">Absolutely! Perfect for freelancers, small businesses, agencies, consultants, and professionals worldwide.</p>
             </div>
             <div className="p-6 bg-muted rounded-xl">
-              <h3 className="font-semibold mb-2">Where is InvoiceGen based?</h3>
-              <p className="text-muted-foreground text-sm">We're proudly built in India, for Indian freelancers and businesses.</p>
+              <h3 className="font-semibold mb-2">What currencies does InvoiceGen support?</h3>
+              <p className="text-muted-foreground text-sm">InvoiceGen works globally. Add any currency symbol to match your client's location.</p>
+            </div>
+            <div className="p-6 bg-muted rounded-xl">
+              <h3 className="font-semibold mb-2">Can I convert a quote to an invoice?</h3>
+              <p className="text-muted-foreground text-sm">Yes! Once your client accepts a quote, you can create an invoice for the same project.</p>
+            </div>
+            <div className="p-6 bg-muted rounded-xl">
+              <h3 className="font-semibold mb-2">Is my data secure?</h3>
+              <p className="text-muted-foreground text-sm">Your data stays on your device. We don't store any of your business or client information.</p>
             </div>
           </div>
         </section>

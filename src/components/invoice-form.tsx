@@ -239,7 +239,7 @@ export function InvoiceForm({ isOpen, onClose }: InvoiceFormProps) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 md:p-4"
         >
           <motion.div
             initial={{ opacity: 0 }}
@@ -253,9 +253,9 @@ export function InvoiceForm({ isOpen, onClose }: InvoiceFormProps) {
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            className="relative w-full h-full md:h-auto md:max-h-[92vh] md:max-w-5xl bg-card border border-border md:rounded-2xl shadow-2xl overflow-hidden flex flex-col"
+            className="relative w-full h-full md:h-auto md:max-h-[90vh] md:max-w-5xl bg-card border border-border md:rounded-2xl shadow-2xl overflow-hidden flex flex-col"
           >
-            <div className="flex items-center justify-between px-4 py-3 md:p-5 border-b border-border bg-muted/20">
+            <div className="flex items-center justify-between px-4 py-3 md:p-5 border-b border-border bg-muted/20 shrink-0">
               <div>
                 <h2 className="text-lg md:text-xl font-bold flex items-center gap-2">
                   <Sparkles className="w-4 h-4 md:w-5 h-5 text-cta" />
@@ -717,7 +717,7 @@ export function InvoiceForm({ isOpen, onClose }: InvoiceFormProps) {
                     </Button>
                   </div>
                   
-                  <div className="border border-border rounded-xl overflow-hidden shadow-lg -mx-4 md:mx-0">
+                  <div className="border border-border rounded-xl overflow-hidden shadow-lg mx-0">
                     <InvoicePreview data={data} ref={invoiceRef} />
                   </div>
                 </motion.div>
